@@ -269,7 +269,6 @@ def create_database(instance_id: str, database_id: str) -> None:
             Recovery: check whether the database exists before you run this
             sample again.
     """
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -572,8 +571,6 @@ def insert_data(instance_id: str, database_id: str) -> None:
             one of the tables does not exist. Recovery: check instance_id
             and database_id, and use a database created by create_database.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -718,8 +715,6 @@ def query_data(instance_id: str, database_id: str) -> None:
         google.api_core.exceptions.NotFound: The instance or the database
             does not exist. Recovery: check instance_id and database_id.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -754,8 +749,6 @@ def read_data(instance_id: str, database_id: str) -> None:
             the Albums table does not exist. Recovery: check instance_id and
             database_id, and use a database created by create_database.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -825,8 +818,6 @@ def query_data_with_new_column(instance_id: str, database_id: str) -> None:
         google.api_core.exceptions.NotFound: The instance or the database
             does not exist. Recovery: check instance_id and database_id.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -870,7 +861,6 @@ def add_index(instance_id: str, database_id: str) -> None:
             sample again.
     """
 
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -960,8 +950,6 @@ def read_data_with_index(instance_id: str, database_id: str) -> None:
             Albums table, or the AlbumsByAlbumTitle index does not exist.
             Recovery: check instance_id and database_id, then run add_index.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -1009,7 +997,6 @@ def add_storing_index(instance_id: str, database_id: str) -> None:
             sample again.
     """
 
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -1061,8 +1048,6 @@ def read_data_with_storing_index(instance_id: str, database_id: str) -> None:
             Recovery: check instance_id and database_id, then run
             add_storing_index.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -1110,7 +1095,6 @@ def add_column(instance_id: str, database_id: str) -> None:
             sample again.
     """
 
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -1160,8 +1144,6 @@ def update_data(instance_id: str, database_id: str) -> None:
             does not exist. Recovery: check instance_id and database_id,
             then run insert_data and add_column.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -1270,8 +1252,6 @@ def read_only_transaction(instance_id: str, database_id: str) -> None:
         google.api_core.exceptions.NotFound: The instance or the database
             does not exist. Recovery: check instance_id and database_id.
     """
-    from google.cloud import spanner
-
     spanner_client = spanner.Client()
     instance = spanner_client.instance(instance_id)
     database = instance.database(database_id)
@@ -2071,7 +2051,6 @@ def update_data_with_dml_struct(instance_id, database_id):
 def insert_with_dml(instance_id, database_id):
     """Inserts data with a DML statement into the database."""
     # [START spanner_dml_getting_started_insert]
-    from google.cloud import spanner
     from google.cloud.spanner_v1.transaction import Transaction
 
     # instance_id = "your-spanner-instance"
@@ -2146,8 +2125,6 @@ def insert_with_dml_returning(instance_id, database_id):
 def query_data_with_parameter(instance_id, database_id):
     """Queries sample data from the database using SQL with a parameter."""
     # [START spanner_query_with_parameter]
-    from google.cloud import spanner
-
     # instance_id = "your-spanner-instance"
     # database_id = "your-spanner-db-id"
     #
@@ -2180,7 +2157,6 @@ def query_data_with_parameter(instance_id, database_id):
 def write_with_dml_transaction(instance_id, database_id):
     """Transfers part of a marketing budget from one album to another."""
     # [START spanner_dml_getting_started_update]
-    from google.cloud import spanner
     from google.cloud.spanner_v1.transaction import Transaction
 
     # instance_id = "your-spanner-instance"

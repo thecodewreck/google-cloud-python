@@ -98,7 +98,6 @@ def create_database(instance_id: str, database_id: str) -> None:
             you run this sample again.
     """
 
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -141,7 +140,6 @@ def create_table_using_ddl(database_name: str) -> None:
             Recovery: check whether the tables exist before you call this
             function again.
     """
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -310,7 +308,6 @@ def add_column(instance_id: str, database_id: str) -> None:
             sample again.
     """
 
-    from google.cloud import spanner
     from google.cloud.spanner_admin_database_v1.types import spanner_database_admin
 
     spanner_client = spanner.Client()
@@ -665,8 +662,6 @@ def insert_with_dml_returning(instance_id, database_id):
 def query_data_with_parameter(instance_id, database_id):
     """Queries sample data from the database using SQL with a parameter."""
     # [START spanner_postgresql_query_with_parameter]
-    from google.cloud import spanner
-
     # instance_id = "your-spanner-instance"
     # database_id = "your-spanner-db-id"
     #
